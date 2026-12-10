@@ -1,0 +1,6 @@
+{
+  "name": "GitGrove",
+  "description": "Fetch any GitHub username and visualize their yearly contributions as a living botanical garden.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

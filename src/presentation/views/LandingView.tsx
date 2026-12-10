@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import type { BiomeId } from '@/src/domain/garden/entities';
 import { useTheme } from '@/src/presentation/providers/ThemeProvider';
 import { GardenFooter } from '@/src/presentation/views/garden/GardenFooter';
@@ -11,7 +10,6 @@ import { LandingHero } from '@/src/presentation/views/landing/LandingHero';
 import { LandingWorkflow } from '@/src/presentation/views/landing/LandingWorkflow';
 
 export function LandingView() {
-  const router = useRouter();
   const { isDark, toggleTheme } = useTheme();
   const [biome, setBiome] = useState<BiomeId>('spring');
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -42,16 +40,11 @@ export function LandingView() {
     };
   }, []);
 
-  const handleOpenProduct = useCallback(() => {
-    router.push(`/garden?biome=${encodeURIComponent(biome)}`);
-  }, [biome, router]);
-
   const handleFooterBiomeSelect = useCallback(
     (nextBiome: BiomeId) => {
       setBiome(nextBiome);
-      router.push(`/garden?biome=${encodeURIComponent(nextBiome)}`);
     },
-    [router]
+    []
   );
 
   return (
@@ -72,7 +65,7 @@ export function LandingView() {
       <GardenFooter
         biome={biome}
         hasGarden={false}
-        onFocusSearch={handleOpenProduct}
+        onFocusSearch={() => {}}
         onSelectBiome={handleFooterBiomeSelect}
       />
     </div>

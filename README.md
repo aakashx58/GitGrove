@@ -4,7 +4,7 @@
 
 # GitGrove
 
-Fetch any public GitHub username and transform their daily contribution calendar into an interactive botanical garden.
+Fetch any public GitHub username and transform their daily contribution calendar into an interactive botanical garden. 
 
 ## Features
 

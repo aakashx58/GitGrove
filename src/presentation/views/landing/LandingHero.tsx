@@ -10,8 +10,6 @@ import { Button } from '@/src/presentation/components/ui/Button';
 import { SurfaceCard } from '@/src/presentation/components/ui/SurfaceCard';
 import { LandingGardenShowcase } from '@/src/presentation/views/landing/LandingGardenShowcase';
 
-const SAMPLE_PROFILES = ['torvalds', 'gaearon', 'sindresorhus'] as const;
-
 interface LandingHeroProps {
   biome: BiomeId;
   isDark: boolean;
@@ -107,25 +105,6 @@ export function LandingHero({ biome, isDark, onSelectBiome }: LandingHeroProps) 
                 </p>
               )}
             </form>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-[#A1A1AA]">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span>Try a profile:</span>
-                {SAMPLE_PROFILES.map((sample, idx) => (
-                  <React.Fragment key={sample}>
-                    {idx > 0 && <span aria-hidden="true">·</span>}
-                    <button
-                      type="button"
-                      onClick={() => navigateToProduct(sample)}
-                      className="font-mono hover:text-emerald-700 dark:hover:text-emerald-400 hover:underline underline-offset-4 transition-colors"
-                    >
-                      @{sample}
-                    </button>
-                  </React.Fragment>
-                ))}
-              </div>
-
-            </div>
           </div>
         </div>
 

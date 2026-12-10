@@ -49,7 +49,11 @@ export function LandingView() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <LandingHeader headerHidden={headerHidden} isDark={isDark} onToggleTheme={toggleTheme} />
+      <LandingHeader
+        headerHidden={headerHidden}
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
+      />
 
       <main
         id="top"
@@ -57,7 +61,11 @@ export function LandingView() {
       >
         <LandingHero biome={biome} isDark={isDark} onSelectBiome={setBiome} />
 
-        <LandingCapabilities biome={biome} isDark={isDark} onSelectBiome={setBiome} />
+        <LandingCapabilities
+          biome={biome}
+          isDark={isDark}
+          onSelectBiome={setBiome}
+        />
 
         <LandingWorkflow biome={biome} />
       </main>

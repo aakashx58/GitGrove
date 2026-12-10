@@ -22,12 +22,17 @@ export async function exportGardenPng(
   const textFill = isDark ? '#A1A1AA' : '#64748B';
   clone.querySelectorAll('text').forEach((el) => {
     el.setAttribute('fill', textFill);
-    el.setAttribute('font-family', 'Plus Jakarta Sans, system-ui, -apple-system, sans-serif');
+    el.setAttribute(
+      'font-family',
+      'Plus Jakarta Sans, system-ui, -apple-system, sans-serif'
+    );
   });
 
   const serializer = new XMLSerializer();
   const svgString = serializer.serializeToString(clone);
-  const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+  const svgBlob = new Blob([svgString], {
+    type: 'image/svg+xml;charset=utf-8',
+  });
   const svgUrl = URL.createObjectURL(svgBlob);
 
   try {
@@ -57,22 +62,30 @@ export async function exportGardenPng(
 
     // Header text
     ctx.fillStyle = isDark ? '#F4F4F5' : '#0F172A';
-    ctx.font = '700 42px Plus Jakarta Sans, system-ui, -apple-system, sans-serif';
+    ctx.font =
+      '700 42px Plus Jakarta Sans, system-ui, -apple-system, sans-serif';
     ctx.fillText(`${data.profile.name} (@${data.profile.login})`, 88, 124);
 
     ctx.fillStyle = isDark ? '#A1A1AA' : '#475569';
-    ctx.font = '500 22px Plus Jakarta Sans, system-ui, -apple-system, sans-serif';
+    ctx.font =
+      '500 22px Plus Jakarta Sans, system-ui, -apple-system, sans-serif';
     const periodLabel = data.year === 'last' ? 'Last 12 Months' : data.year;
     ctx.fillText(`GitGrove  ·  ${theme.name}  ·  ${periodLabel}`, 88, 162);
 
     // Stats strip on right side of header
     ctx.textAlign = 'right';
     ctx.fillStyle = isDark ? '#34D399' : theme.accentHex;
-    ctx.font = '700 40px Plus Jakarta Sans, system-ui, -apple-system, sans-serif';
-    ctx.fillText(data.stats.totalContributions.toLocaleString(), width - 88, 124);
+    ctx.font =
+      '700 40px Plus Jakarta Sans, system-ui, -apple-system, sans-serif';
+    ctx.fillText(
+      data.stats.totalContributions.toLocaleString(),
+      width - 88,
+      124
+    );
 
     ctx.fillStyle = isDark ? '#A1A1AA' : '#64748B';
-    ctx.font = '500 18px Plus Jakarta Sans, system-ui, -apple-system, sans-serif';
+    ctx.font =
+      '500 18px Plus Jakarta Sans, system-ui, -apple-system, sans-serif';
     ctx.fillText(
       `${data.stats.activeDays} active days  ·  ${data.stats.longestStreak}-day longest streak`,
       width - 88,
@@ -101,7 +114,8 @@ export async function exportGardenPng(
 
     // Footer legend
     ctx.fillStyle = isDark ? '#737373' : '#64748B';
-    ctx.font = '500 18px Plus Jakarta Sans, system-ui, -apple-system, sans-serif';
+    ctx.font =
+      '500 18px Plus Jakarta Sans, system-ui, -apple-system, sans-serif';
     ctx.fillText('gitgrove.app', 88, height - 78);
 
     const pngUrl = canvas.toDataURL('image/png');

@@ -37,8 +37,9 @@ export function GardenSearchHero({
           Your GitHub commits, grown into a living garden.
         </h1>
         <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-[#A1A1AA] max-w-xl">
-          Enter any GitHub username to fetch their real daily contribution calendar and watch every
-          commit sprout across seasons, biomes, and terraced isometric plots.
+          Enter any GitHub username to fetch their real daily contribution
+          calendar and watch every commit sprout across seasons, biomes, and
+          terraced isometric plots.
         </p>
       </div>
 
@@ -60,7 +61,9 @@ export function GardenSearchHero({
                 required
                 aria-required="true"
                 aria-invalid={Boolean(fieldError)}
-                aria-describedby={fieldError ? 'github-username-error' : undefined}
+                aria-describedby={
+                  fieldError ? 'github-username-error' : undefined
+                }
                 value={usernameInput}
                 onChange={(e) => onUsernameChange(e.target.value)}
                 placeholder="Enter GitHub username"
@@ -73,7 +76,12 @@ export function GardenSearchHero({
                 }`}
               />
             </div>
-            <Button type="submit" variant="primary" size="md" disabled={loading}>
+            <Button
+              type="submit"
+              variant="primary"
+              size="md"
+              disabled={loading}
+            >
               <Sprout className="w-4 h-4" aria-hidden="true" />
               <span>{loading ? 'Loading...' : 'Load Garden'}</span>
             </Button>
@@ -85,7 +93,10 @@ export function GardenSearchHero({
               role="alert"
               className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-400"
             >
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <AlertCircle
+                className="w-3.5 h-3.5 shrink-0"
+                aria-hidden="true"
+              />
               <span>{fieldError}</span>
             </p>
           )}

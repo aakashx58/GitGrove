@@ -92,14 +92,20 @@ export function GardenWorkspace({
               <span className="font-medium text-slate-900 dark:text-[#F4F4F5] whitespace-nowrap">
                 {formatGardenDate(inspectedDay.date)}
               </span>
-              <span aria-hidden="true" className="text-slate-400 dark:text-[#737373]">
+              <span
+                aria-hidden="true"
+                className="text-slate-400 dark:text-[#737373]"
+              >
                 ·
               </span>
               <span className="font-mono whitespace-nowrap">
                 {inspectedDay.count}{' '}
                 {inspectedDay.count === 1 ? 'contribution' : 'contributions'}
               </span>
-              <span aria-hidden="true" className="text-slate-400 dark:text-[#737373]">
+              <span
+                aria-hidden="true"
+                className="text-slate-400 dark:text-[#737373]"
+              >
                 ·
               </span>
               <span className="text-slate-500 dark:text-[#A1A1AA] whitespace-nowrap">
@@ -148,10 +154,19 @@ export function GardenWorkspace({
         <div className="flex flex-wrap items-center gap-3.5 sm:gap-5">
           {([0, 1, 2, 3, 4] as const).map((lvl) => (
             <div key={lvl} className="flex items-center gap-1.5">
-              <svg width="24" height="26" viewBox="0 0 28 42" aria-hidden="true">
+              <svg
+                width="24"
+                height="26"
+                viewBox="0 0 28 42"
+                aria-hidden="true"
+              >
                 <polygon
                   points="14,32 24,37 14,42 4,37"
-                  fill={lvl === 0 && isDark ? '#1F1F1F' : currentBiome.levelColors[lvl]}
+                  fill={
+                    lvl === 0 && isDark
+                      ? '#1F1F1F'
+                      : currentBiome.levelColors[lvl]
+                  }
                   fillOpacity={lvl === 0 ? 0.9 : 0.35}
                   stroke={isDark ? '#2E2E2E' : 'rgba(15,23,42,0.15)'}
                   strokeWidth="0.7"
@@ -165,7 +180,9 @@ export function GardenWorkspace({
                   animated={false}
                 />
               </svg>
-              <span className="whitespace-nowrap">{currentBiome.stageNames[lvl]}</span>
+              <span className="whitespace-nowrap">
+                {currentBiome.stageNames[lvl]}
+              </span>
             </div>
           ))}
         </div>

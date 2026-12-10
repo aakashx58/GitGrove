@@ -29,7 +29,10 @@ export function GardenEmptyState({
   onFocusSearch,
 }: GardenEmptyStateProps) {
   return (
-    <SurfaceCard id="garden-plot" className="px-4 sm:px-6 py-12 sm:py-16 text-center">
+    <SurfaceCard
+      id="garden-plot"
+      className="px-4 sm:px-6 py-12 sm:py-16 text-center"
+    >
       <div className="max-w-md mx-auto space-y-5">
         <div className="flex justify-center">
           <svg width="168" height="68" viewBox="0 0 168 68" aria-hidden="true">
@@ -40,12 +43,22 @@ export function GardenEmptyState({
                 <g key={lvl}>
                   <polygon
                     points={`${cx},${cy - 6} ${cx + 12},${cy} ${cx},${cy + 6} ${cx - 12},${cy}`}
-                    fill={lvl === 0 && isDark ? '#1F1F1F' : currentBiome.levelColors[lvl]}
+                    fill={
+                      lvl === 0 && isDark
+                        ? '#1F1F1F'
+                        : currentBiome.levelColors[lvl]
+                    }
                     fillOpacity={lvl === 0 ? 0.9 : 0.35}
                     stroke={isDark ? '#2E2E2E' : 'rgba(15,23,42,0.14)'}
                     strokeWidth="0.7"
                   />
-                  <IsometricFlora level={lvl} biome={biome} seed={lvl + 3} cx={cx} cy={cy} />
+                  <IsometricFlora
+                    level={lvl}
+                    biome={biome}
+                    seed={lvl + 3}
+                    cx={cx}
+                    cy={cy}
+                  />
                 </g>
               );
             })}
@@ -56,8 +69,9 @@ export function GardenEmptyState({
             Ready to grow a contribution garden
           </h2>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-[#A1A1AA]">
-            Enter any GitHub username above to fetch their real commit calendar, streak analytics,
-            and top repositories as an interactive garden plot.
+            Enter any GitHub username above to fetch their real commit calendar,
+            streak analytics, and top repositories as an interactive garden
+            plot.
           </p>
         </div>
         <div>

@@ -38,7 +38,8 @@ export function LandingWorkflow({ biome }: LandingWorkflowProps) {
           From commit graph to garden in three steps
         </h2>
         <p className="text-sm text-slate-600 dark:text-[#A1A1AA] max-w-2xl">
-          No authentication tokens or setup screens required to visualize any public profile.
+          No authentication tokens or setup screens required to visualize any
+          public profile.
         </p>
       </div>
 
@@ -67,11 +68,10 @@ export function LandingWorkflow({ biome }: LandingWorkflowProps) {
             Ready to inspect your own contribution year?
           </div>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-[#A1A1AA]">
-            Open the full workspace to load any GitHub username, inspect plots, and export your
-            garden.
+            Open the full workspace to load any GitHub username, inspect plots,
+            and export your garden.
           </p>
         </div>
-
       </div>
     </section>
   );

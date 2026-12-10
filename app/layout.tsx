@@ -37,13 +37,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={plusJakarta.variable}
-    >
+    <html lang="en" suppressHydrationWarning className={plusJakarta.variable}>
       <body
         suppressHydrationWarning
         className="min-h-screen bg-[#F8FAFC] text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-900 dark:bg-black dark:text-[#F4F4F5] dark:selection:bg-emerald-500/30 dark:selection:text-emerald-200"

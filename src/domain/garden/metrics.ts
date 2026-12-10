@@ -85,7 +85,10 @@ export function buildGardenMetrics(rawDays: RawContributionDay[]): {
 
   const weeksCount = days[days.length - 1].weekIndex + 1;
 
-  const monthMap = new Map<string, { label: string; count: number; activeDays: number }>();
+  const monthMap = new Map<
+    string,
+    { label: string; count: number; activeDays: number }
+  >();
   const weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
 
   let totalContributions = 0;
@@ -149,12 +152,14 @@ export function buildGardenMetrics(rawDays: RawContributionDay[]): {
     }
   }
 
-  const monthlyTotals: MonthlyTotal[] = Array.from(monthMap.entries()).map(([key, val]) => ({
-    key,
-    label: val.label,
-    count: val.count,
-    activeDays: val.activeDays,
-  }));
+  const monthlyTotals: MonthlyTotal[] = Array.from(monthMap.entries()).map(
+    ([key, val]) => ({
+      key,
+      label: val.label,
+      count: val.count,
+      activeDays: val.activeDays,
+    })
+  );
 
   return {
     days,
@@ -169,13 +174,17 @@ export function buildGardenMetrics(rawDays: RawContributionDay[]): {
       currentStreak,
       peakDay,
       averagePerActiveDay:
-        activeDays > 0 ? Math.round((totalContributions / activeDays) * 10) / 10 : 0,
+        activeDays > 0
+          ? Math.round((totalContributions / activeDays) * 10) / 10
+          : 0,
       dominantWeekday: WEEKDAYS[bestWeekdayIdx],
     },
   };
 }
 
-export function computeMonthlySummary(monthlyTotals: MonthlyTotal[]): MonthlySummary {
+export function computeMonthlySummary(
+  monthlyTotals: MonthlyTotal[]
+): MonthlySummary {
   const months = monthlyTotals.slice(-12);
   if (months.length === 0) {
     return {
@@ -188,7 +197,10 @@ export function computeMonthlySummary(monthlyTotals: MonthlyTotal[]): MonthlySum
   }
 
   const maxCount = Math.max(1, ...months.map((m) => m.count));
-  const peakMonth = months.reduce((best, m) => (m.count > best.count ? m : best), months[0]);
+  const peakMonth = months.reduce(
+    (best, m) => (m.count > best.count ? m : best),
+    months[0]
+  );
   const activeMonthCount = months.filter((m) => m.count > 0).length;
   const total = months.reduce((sum, m) => sum + m.count, 0);
 

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
@@ -70,7 +70,8 @@
 }
 
 @keyframes gentle-sway {
-  0%, 100% {
+  0%,
+  100% {
     transform: rotate(-1.5deg);
   }
   50% {

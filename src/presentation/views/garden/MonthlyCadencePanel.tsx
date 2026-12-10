@@ -1,8 +1,15 @@
 'use client';
 
 import { Flame } from 'lucide-react';
-import type { BiomeTheme, MonthlySummary, MonthlyTotal } from '@/src/domain/garden/entities';
-import { SurfaceCard, SurfaceCardHeader } from '@/src/presentation/components/ui/SurfaceCard';
+import type {
+  BiomeTheme,
+  MonthlySummary,
+  MonthlyTotal,
+} from '@/src/domain/garden/entities';
+import {
+  SurfaceCard,
+  SurfaceCardHeader,
+} from '@/src/presentation/components/ui/SurfaceCard';
 
 interface MonthlyCadencePanelProps {
   dominantWeekday: string;
@@ -21,7 +28,8 @@ export function MonthlyCadencePanel({
   inspectedMonth,
   onHoverMonth,
 }: MonthlyCadencePanelProps) {
-  const { months, maxCount, peakMonth, activeMonthCount, averageMonthly } = summary;
+  const { months, maxCount, peakMonth, activeMonthCount, averageMonthly } =
+    summary;
 
   return (
     <SurfaceCard id="monthly-growth" className="lg:col-span-6 flex flex-col">
@@ -30,7 +38,10 @@ export function MonthlyCadencePanel({
         subtitle="Commits and active days per month"
         right={
           <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-[#A1A1AA] font-mono">
-            <Flame className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <Flame
+              className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"
+              aria-hidden="true"
+            />
             <span>{dominantWeekday}s peak</span>
           </div>
         }
@@ -84,14 +95,20 @@ export function MonthlyCadencePanel({
                   ? `${inspectedMonth.label} ${inspectedMonth.key.slice(0, 4)}`
                   : inspectedMonth.label}
               </span>
-              <span aria-hidden="true" className="text-slate-400 dark:text-[#737373]">
+              <span
+                aria-hidden="true"
+                className="text-slate-400 dark:text-[#737373]"
+              >
                 ·
               </span>
               <span className="font-mono font-medium text-slate-900 dark:text-[#F4F4F5]">
                 {inspectedMonth.count.toLocaleString()}{' '}
                 {inspectedMonth.count === 1 ? 'commit' : 'commits'}
               </span>
-              <span aria-hidden="true" className="text-slate-400 dark:text-[#737373]">
+              <span
+                aria-hidden="true"
+                className="text-slate-400 dark:text-[#737373]"
+              >
                 ·
               </span>
               <span className="font-mono">
@@ -140,22 +157,25 @@ export function MonthlyCadencePanel({
             <div className="relative z-10 flex-1 grid grid-cols-12 gap-1 sm:gap-2 items-end h-full">
               {months.map((m) => {
                 const ratio = m.count / maxCount;
-                const heightPct = m.count === 0 ? 4 : Math.max(8, Math.round(ratio * 100));
+                const heightPct =
+                  m.count === 0 ? 4 : Math.max(8, Math.round(ratio * 100));
                 const tier =
                   m.count === 0
                     ? 0
                     : ratio >= 0.72
-                    ? 4
-                    : ratio >= 0.42
-                    ? 3
-                    : ratio >= 0.18
-                    ? 2
-                    : 1;
+                      ? 4
+                      : ratio >= 0.42
+                        ? 3
+                        : ratio >= 0.18
+                          ? 2
+                          : 1;
                 const isPeak = peakMonth?.key === m.key && m.count > 0;
                 const isHovered = inspectedMonth?.key === m.key;
                 const topColor = currentBiome.levelColors[tier];
                 const bottomColor =
-                  tier > 1 ? currentBiome.levelColors[tier - 1] : currentBiome.levelColors[tier];
+                  tier > 1
+                    ? currentBiome.levelColors[tier - 1]
+                    : currentBiome.levelColors[tier];
                 const activeRatio = Math.min(1, m.activeDays / 25);
 
                 return (
@@ -193,14 +213,16 @@ export function MonthlyCadencePanel({
                                   : currentBiome.soilBase
                                 : undefined,
                             boxShadow:
-                              isHovered && m.count > 0 ? `0 0 14px -2px ${topColor}66` : undefined,
+                              isHovered && m.count > 0
+                                ? `0 0 14px -2px ${topColor}66`
+                                : undefined,
                           }}
                           className={`w-full max-w-[26px] rounded-t-md transition-all duration-150 ${
                             m.count === 0
                               ? 'opacity-65'
                               : isHovered
-                              ? 'opacity-100 ring-1 ring-slate-900/20 dark:ring-white/30'
-                              : 'opacity-90 group-hover:opacity-100'
+                                ? 'opacity-100 ring-1 ring-slate-900/20 dark:ring-white/30'
+                                : 'opacity-90 group-hover:opacity-100'
                           }`}
                         />
                       </div>

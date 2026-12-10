@@ -1,8 +1,14 @@
 'use client';
 
 import { GitFork, Star } from 'lucide-react';
-import type { GitHubProfile, GitHubRepoSummary } from '@/src/domain/garden/entities';
-import { SurfaceCard, SurfaceCardHeader } from '@/src/presentation/components/ui/SurfaceCard';
+import type {
+  GitHubProfile,
+  GitHubRepoSummary,
+} from '@/src/domain/garden/entities';
+import {
+  SurfaceCard,
+  SurfaceCardHeader,
+} from '@/src/presentation/components/ui/SurfaceCard';
 
 interface RepositoriesPanelProps {
   profile: GitHubProfile;

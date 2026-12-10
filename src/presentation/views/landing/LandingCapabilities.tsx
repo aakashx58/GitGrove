@@ -14,7 +14,20 @@ interface LandingCapabilitiesProps {
 }
 
 const MINI_BARS = [24, 38, 18, 52, 46, 68, 30, 44, 72, 96, 62, 41];
-const MINI_MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const MINI_MONTHS = [
+  'J',
+  'F',
+  'M',
+  'A',
+  'M',
+  'J',
+  'J',
+  'A',
+  'S',
+  'O',
+  'N',
+  'D',
+];
 
 export function LandingCapabilities({
   biome,
@@ -34,8 +47,8 @@ export function LandingCapabilities({
             Built around real GitHub contribution data
           </h2>
           <p className="text-sm text-slate-600 dark:text-[#A1A1AA] max-w-2xl">
-            Every plot, streak, and monthly chart reflects live public GitHub activity rather than
-            static mock templates.
+            Every plot, streak, and monthly chart reflects live public GitHub
+            activity rather than static mock templates.
           </p>
         </div>
 
@@ -57,8 +70,9 @@ export function LandingCapabilities({
               01. Dual Isometric &amp; Map Perspectives
             </h3>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-[#A1A1AA] max-w-xl">
-              Inspect your contribution year as an elevated 2.5D isometric terrace where commit
-              intensity raises terrain height, or toggle to a flat top-down Botanical Map grid.
+              Inspect your contribution year as an elevated 2.5D isometric
+              terrace where commit intensity raises terrain height, or toggle to
+              a flat top-down Botanical Map grid.
             </p>
           </div>
 
@@ -109,7 +123,8 @@ export function LandingCapabilities({
               02. Four Seasonal Biomes
             </h3>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-[#A1A1AA]">
-              Switch palettes anytime—each growth level renders distinct seasonal species.
+              Switch palettes anytime—each growth level renders distinct
+              seasonal species.
             </p>
           </div>
 
@@ -142,10 +157,19 @@ export function LandingCapabilities({
           <div className="pt-3 border-t border-slate-200 dark:border-[#262626] grid grid-cols-5 gap-2 text-center">
             {([0, 1, 2, 3, 4] as const).map((lvl) => (
               <div key={lvl} className="flex flex-col items-center gap-1">
-                <svg width="34" height="36" viewBox="0 0 28 42" aria-hidden="true">
+                <svg
+                  width="34"
+                  height="36"
+                  viewBox="0 0 28 42"
+                  aria-hidden="true"
+                >
                   <polygon
                     points="14,32 24,37 14,42 4,37"
-                    fill={lvl === 0 && isDark ? '#1F1F1F' : activeBiome.levelColors[lvl]}
+                    fill={
+                      lvl === 0 && isDark
+                        ? '#1F1F1F'
+                        : activeBiome.levelColors[lvl]
+                    }
                     fillOpacity={lvl === 0 ? 0.9 : 0.35}
                     stroke={isDark ? '#2E2E2E' : 'rgba(15,23,42,0.15)'}
                     strokeWidth="0.7"
@@ -174,8 +198,8 @@ export function LandingCapabilities({
               03. Streak &amp; Bloom Cadence
             </h3>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-[#A1A1AA]">
-              Inspect longest and active streaks, dominant commit weekdays, and monthly active
-              consistency bars.
+              Inspect longest and active streaks, dominant commit weekdays, and
+              monthly active consistency bars.
             </p>
           </div>
 
@@ -185,13 +209,19 @@ export function LandingCapabilities({
                 12-Month Rhythm
               </span>
               <span className="inline-flex items-center gap-1 font-mono">
-                <Flame className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <Flame
+                  className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"
+                  aria-hidden="true"
+                />
                 Peak weekday tracking
               </span>
             </div>
             <div className="h-20 grid grid-cols-12 gap-1.5 items-end">
               {MINI_BARS.map((pct, i) => (
-                <div key={i} className="h-full flex flex-col items-center justify-end gap-1">
+                <div
+                  key={i}
+                  className="h-full flex flex-col items-center justify-end gap-1"
+                >
                   <div
                     style={{
                       height: `${pct}%`,
@@ -199,8 +229,8 @@ export function LandingCapabilities({
                         pct >= 70
                           ? activeBiome.levelColors[4]
                           : pct >= 45
-                          ? activeBiome.levelColors[3]
-                          : activeBiome.levelColors[2],
+                            ? activeBiome.levelColors[3]
+                            : activeBiome.levelColors[2],
                     }}
                     className="w-full rounded-t-xs opacity-90"
                   />
@@ -220,9 +250,10 @@ export function LandingCapabilities({
               04. Multi-Year History &amp; Poster Export
             </h3>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-[#A1A1AA] max-w-xl">
-              Compare the rolling last 12 months against any historical calendar year on GitHub,
-              browse recently cultivated repositories, and download a 2x-scale PNG poster matching
-              your active theme and biome.
+              Compare the rolling last 12 months against any historical calendar
+              year on GitHub, browse recently cultivated repositories, and
+              download a 2x-scale PNG poster matching your active theme and
+              biome.
             </p>
           </div>
 

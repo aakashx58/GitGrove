@@ -16,13 +16,19 @@ interface LandingHeroProps {
   onSelectBiome: (biome: BiomeId) => void;
 }
 
-export function LandingHero({ biome, isDark, onSelectBiome }: LandingHeroProps) {
+export function LandingHero({
+  biome,
+  isDark,
+  onSelectBiome,
+}: LandingHeroProps) {
   const router = useRouter();
   const [username, setUsername] = useState('');
   const [error, setError] = useState<string | null>(null);
 
   const navigateToProduct = (login: string) => {
-    router.push(`/garden?username=${encodeURIComponent(login)}&biome=${encodeURIComponent(biome)}`);
+    router.push(
+      `/garden?username=${encodeURIComponent(login)}&biome=${encodeURIComponent(biome)}`
+    );
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -52,8 +58,9 @@ export function LandingHero({ biome, isDark, onSelectBiome }: LandingHeroProps) 
               Turn your commit history into a living garden.
             </h1>
             <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-[#A1A1AA] max-w-xl">
-              Enter any public GitHub username to map daily commits onto terraced isometric plots,
-              track yearly streaks and monthly cadence, and export crisp PNG snapshots.
+              Enter any public GitHub username to map daily commits onto
+              terraced isometric plots, track yearly streaks and monthly
+              cadence, and export crisp PNG snapshots.
             </p>
           </div>
 
@@ -80,7 +87,9 @@ export function LandingHero({ biome, isDark, onSelectBiome }: LandingHeroProps) 
                     autoComplete="off"
                     spellCheck={false}
                     aria-invalid={Boolean(error)}
-                    aria-describedby={error ? 'landing-username-error' : undefined}
+                    aria-describedby={
+                      error ? 'landing-username-error' : undefined
+                    }
                     className={`w-full h-11 pl-10 pr-4 text-sm rounded-lg border bg-white dark:bg-[#141414] text-slate-900 dark:text-[#F4F4F5] placeholder:text-slate-400 dark:placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:border-transparent ${
                       error
                         ? 'border-red-500 dark:border-red-500 focus:ring-red-500'
@@ -100,7 +109,10 @@ export function LandingHero({ biome, isDark, onSelectBiome }: LandingHeroProps) 
                   role="alert"
                   className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-400"
                 >
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <AlertCircle
+                    className="w-3.5 h-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{error}</span>
                 </p>
               )}
@@ -110,7 +122,11 @@ export function LandingHero({ biome, isDark, onSelectBiome }: LandingHeroProps) 
 
         {/* Right: Live Interactive Isometric Preview */}
         <div className="lg:col-span-6">
-          <LandingGardenShowcase biome={biome} isDark={isDark} onSelectBiome={onSelectBiome} />
+          <LandingGardenShowcase
+            biome={biome}
+            isDark={isDark}
+            onSelectBiome={onSelectBiome}
+          />
         </div>
       </div>
 

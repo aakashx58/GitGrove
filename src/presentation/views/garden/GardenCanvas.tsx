@@ -46,34 +46,90 @@ function getColumnLift(level: ContributionLevel, count: number): number {
   return level * 3.5 + bonus;
 }
 
-function getColumnColors(biome: BiomeId, level: ContributionLevel, isDark: boolean) {
+function getColumnColors(
+  biome: BiomeId,
+  level: ContributionLevel,
+  isDark: boolean
+) {
   const theme = BIOMES[biome];
   if (level === 0) {
     return isDark
       ? { top: '#1A1A1A', left: '#121212', right: '#0A0A0A' }
-      : { top: theme.soilBase, left: theme.soilSideLeft, right: theme.soilSideRight };
+      : {
+          top: theme.soilBase,
+          left: theme.soilSideLeft,
+          right: theme.soilSideRight,
+        };
   }
   if (biome === 'spring') {
     const tops = [theme.soilBase, '#BCEFD0', '#7EE3A8', '#4ADE80', '#22C55E'];
-    const lefts = [theme.soilSideLeft, '#86D6A5', '#4CC882', '#26B55D', '#16A34A'];
-    const rights = [theme.soilSideRight, '#6AC08B', '#37AC6A', '#1B9A4C', '#15803D'];
+    const lefts = [
+      theme.soilSideLeft,
+      '#86D6A5',
+      '#4CC882',
+      '#26B55D',
+      '#16A34A',
+    ];
+    const rights = [
+      theme.soilSideRight,
+      '#6AC08B',
+      '#37AC6A',
+      '#1B9A4C',
+      '#15803D',
+    ];
     return { top: tops[level], left: lefts[level], right: rights[level] };
   }
   if (biome === 'summer') {
     const tops = [theme.soilBase, '#D3EF9E', '#A7DF55', '#58C15D', '#22954E'];
-    const lefts = [theme.soilSideLeft, '#AED36E', '#83C031', '#389F43', '#19793D'];
-    const rights = [theme.soilSideRight, '#93B954', '#69A11E', '#298434', '#145D2F'];
+    const lefts = [
+      theme.soilSideLeft,
+      '#AED36E',
+      '#83C031',
+      '#389F43',
+      '#19793D',
+    ];
+    const rights = [
+      theme.soilSideRight,
+      '#93B954',
+      '#69A11E',
+      '#298434',
+      '#145D2F',
+    ];
     return { top: tops[level], left: lefts[level], right: rights[level] };
   }
   if (biome === 'autumn') {
     const tops = [theme.soilBase, '#FDE68A', '#FCD34D', '#FB923C', '#EF4444'];
-    const lefts = [theme.soilSideLeft, '#F5C451', '#EAB308', '#EA580C', '#DC2626'];
-    const rights = [theme.soilSideRight, '#D9A233', '#CA8A04', '#C2410C', '#B91C1C'];
+    const lefts = [
+      theme.soilSideLeft,
+      '#F5C451',
+      '#EAB308',
+      '#EA580C',
+      '#DC2626',
+    ];
+    const rights = [
+      theme.soilSideRight,
+      '#D9A233',
+      '#CA8A04',
+      '#C2410C',
+      '#B91C1C',
+    ];
     return { top: tops[level], left: lefts[level], right: rights[level] };
   }
   const tops = [theme.soilBase, '#CCFBF1', '#5EEAD4', '#2DD4BF', '#14B8A6'];
-  const lefts = [theme.soilSideLeft, '#99E6DA', '#33C7B2', '#17B09D', '#0D9488'];
-  const rights = [theme.soilSideRight, '#75CFC1', '#22A896', '#0F8E7F', '#0F766E'];
+  const lefts = [
+    theme.soilSideLeft,
+    '#99E6DA',
+    '#33C7B2',
+    '#17B09D',
+    '#0D9488',
+  ];
+  const rights = [
+    theme.soilSideRight,
+    '#75CFC1',
+    '#22A896',
+    '#0F8E7F',
+    '#0F766E',
+  ];
   return { top: tops[level], left: lefts[level], right: rights[level] };
 }
 
@@ -172,7 +228,13 @@ const BotanicalMapSvg = React.memo(function BotanicalMapSvg({
               width={cellSize}
               height={cellSize}
               rx={3}
-              fill={day.level === 0 ? (isDark ? '#161616' : theme.gridEmpty) : fillColor}
+              fill={
+                day.level === 0
+                  ? isDark
+                    ? '#161616'
+                    : theme.gridEmpty
+                  : fillColor
+              }
               fillOpacity={day.level === 0 ? 1 : isDark ? 0.28 : 0.24}
               stroke={
                 isSelected
@@ -180,10 +242,10 @@ const BotanicalMapSvg = React.memo(function BotanicalMapSvg({
                     ? '#F4F4F5'
                     : '#0F172A'
                   : day.level === 0
-                  ? isDark
-                    ? '#262626'
-                    : 'rgba(148,163,184,0.28)'
-                  : fillColor
+                    ? isDark
+                      ? '#262626'
+                      : 'rgba(148,163,184,0.28)'
+                    : fillColor
               }
               strokeWidth={isSelected ? 1.6 : 0.8}
             />
@@ -200,12 +262,24 @@ const BotanicalMapSvg = React.memo(function BotanicalMapSvg({
             {day.level === 1 && (
               <g>
                 <circle cx={cx - 1.5} cy={cy} r={2.1} fill={fillColor} />
-                <circle cx={cx + 1.5} cy={cy - 0.6} r={1.8} fill={fillColor} opacity={0.85} />
+                <circle
+                  cx={cx + 1.5}
+                  cy={cy - 0.6}
+                  r={1.8}
+                  fill={fillColor}
+                  opacity={0.85}
+                />
               </g>
             )}
             {day.level === 2 && (
               <g>
-                <circle cx={cx} cy={cy} r={4.2} fill={fillColor} opacity={0.35} />
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={4.2}
+                  fill={fillColor}
+                  opacity={0.35}
+                />
                 <circle cx={cx - 1.8} cy={cy} r={1.5} fill={fillColor} />
                 <circle cx={cx + 1.8} cy={cy} r={1.5} fill={fillColor} />
                 <circle cx={cx} cy={cy - 1.8} r={1.5} fill={fillColor} />
@@ -218,8 +292,8 @@ const BotanicalMapSvg = React.memo(function BotanicalMapSvg({
                     biome === 'spring'
                       ? '#F472B6'
                       : biome === 'autumn'
-                      ? '#FBBF24'
-                      : '#FACC15'
+                        ? '#FBBF24'
+                        : '#FACC15'
                   }
                 />
               </g>
@@ -227,7 +301,13 @@ const BotanicalMapSvg = React.memo(function BotanicalMapSvg({
             {day.level === 3 && (
               <g>
                 <circle cx={cx} cy={cy} r={5.1} fill={fillColor} />
-                <circle cx={cx - 1.4} cy={cy - 1.4} r={2.2} fill="#FFFFFF" opacity={0.22} />
+                <circle
+                  cx={cx - 1.4}
+                  cy={cy - 1.4}
+                  r={2.2}
+                  fill="#FFFFFF"
+                  opacity={0.22}
+                />
                 <circle
                   cx={cx + 1.8}
                   cy={cy + 1.2}
@@ -236,8 +316,8 @@ const BotanicalMapSvg = React.memo(function BotanicalMapSvg({
                     biome === 'spring'
                       ? '#FBCFE8'
                       : biome === 'autumn'
-                      ? '#FEF08A'
-                      : '#E0F2FE'
+                        ? '#FEF08A'
+                        : '#E0F2FE'
                   }
                 />
               </g>
@@ -253,8 +333,8 @@ const BotanicalMapSvg = React.memo(function BotanicalMapSvg({
                     biome === 'spring'
                       ? '#F472B6'
                       : biome === 'autumn'
-                      ? '#F59E0B'
-                      : '#4ADE80'
+                        ? '#F59E0B'
+                        : '#4ADE80'
                   }
                   opacity={0.75}
                 />
@@ -266,8 +346,8 @@ const BotanicalMapSvg = React.memo(function BotanicalMapSvg({
                     biome === 'spring'
                       ? '#FFF1F2'
                       : biome === 'autumn'
-                      ? '#FDE047'
-                      : '#DCFCE7'
+                        ? '#FDE047'
+                        : '#DCFCE7'
                   }
                 />
               </g>
@@ -345,15 +425,18 @@ const IsometricCourtyardSvg = React.memo(function IsometricCourtyardSvg({
   const streamDeck = makeTerraceCorners(0, maxCols, 7.1, 8.9, 0.4);
 
   const viewWidth = Math.max(820, Math.ceil(courtyardBase.e.x + 48));
-  const viewHeight = Math.max(510, Math.ceil(courtyardBase.s.y + plinthDepth + 52));
+  const viewHeight = Math.max(
+    510,
+    Math.ceil(courtyardBase.s.y + plinthDepth + 52)
+  );
 
   const streamColors = isDark
     ? { top: '#10222B', edge: '#1C3947', ripple: '#38BDF8' }
     : biome === 'winter'
-    ? { top: '#BAE6FD', edge: '#7DD3FC', ripple: '#F0F9FF' }
-    : biome === 'autumn'
-    ? { top: '#7DD3FC', edge: '#38BDF8', ripple: '#E0F2FE' }
-    : { top: '#67E8F9', edge: '#22D3EE', ripple: '#ECFEFF' };
+      ? { top: '#BAE6FD', edge: '#7DD3FC', ripple: '#F0F9FF' }
+      : biome === 'autumn'
+        ? { top: '#7DD3FC', edge: '#38BDF8', ripple: '#E0F2FE' }
+        : { top: '#67E8F9', edge: '#22D3EE', ripple: '#ECFEFF' };
 
   const plinthTopFill = isDark ? '#141414' : theme.soilRim;
   const plinthLeftFill = isDark ? '#0D0D0D' : theme.soilSideLeft;
@@ -374,7 +457,11 @@ const IsometricCourtyardSvg = React.memo(function IsometricCourtyardSvg({
     >
       <defs>
         <radialGradient id="garden-sunlight" cx="35%" cy="25%" r="65%">
-          <stop offset="0%" stopColor={theme.accentHex} stopOpacity={isDark ? '0.14' : '0.10'} />
+          <stop
+            offset="0%"
+            stopColor={theme.accentHex}
+            stopOpacity={isDark ? '0.14' : '0.10'}
+          />
           <stop offset="100%" stopColor={theme.accentHex} stopOpacity="0" />
         </radialGradient>
       </defs>
@@ -447,7 +534,13 @@ const IsometricCourtyardSvg = React.memo(function IsometricCourtyardSvg({
             const pt = isoPt(sc + 0.5, sr);
             return (
               <g key={`stone-${sIdx}`}>
-                <ellipse cx={pt.x} cy={pt.y + 1.5} rx={6.5} ry={3.5} fill="rgba(0,0,0,0.4)" />
+                <ellipse
+                  cx={pt.x}
+                  cy={pt.y + 1.5}
+                  rx={6.5}
+                  ry={3.5}
+                  fill="rgba(0,0,0,0.4)"
+                />
                 <ellipse
                   cx={pt.x}
                   cy={pt.y}
@@ -553,8 +646,14 @@ const IsometricCourtyardSvg = React.memo(function IsometricCourtyardSvg({
               }
             }}
           >
-            <polygon points={`${vLeft} ${vBottom} ${bBottom} ${bLeft}`} fill={colors.left} />
-            <polygon points={`${vBottom} ${vRight} ${bRight} ${bBottom}`} fill={colors.right} />
+            <polygon
+              points={`${vLeft} ${vBottom} ${bBottom} ${bLeft}`}
+              fill={colors.left}
+            />
+            <polygon
+              points={`${vBottom} ${vRight} ${bRight} ${bBottom}`}
+              fill={colors.right}
+            />
             <polygon
               points={`${vTop} ${vRight} ${vBottom} ${vLeft}`}
               fill={colors.top}
@@ -564,8 +663,8 @@ const IsometricCourtyardSvg = React.memo(function IsometricCourtyardSvg({
                     ? '#F4F4F5'
                     : '#0F172A'
                   : isDark
-                  ? 'rgba(255, 255, 255, 0.08)'
-                  : 'rgba(15, 23, 42, 0.14)'
+                    ? 'rgba(255, 255, 255, 0.08)'
+                    : 'rgba(15, 23, 42, 0.14)'
               }
               strokeWidth={isSelected ? 1.6 : 0.6}
             />
@@ -579,7 +678,13 @@ const IsometricCourtyardSvg = React.memo(function IsometricCourtyardSvg({
               />
             )}
 
-            <IsometricFlora level={day.level} biome={biome} seed={seed} cx={topCx} cy={topCy} />
+            <IsometricFlora
+              level={day.level}
+              biome={biome}
+              seed={seed}
+              cx={topCx}
+              cy={topCy}
+            />
           </g>
         );
       })}
@@ -664,7 +769,10 @@ export function GardenCanvas({
           style={{
             left: `${Math.max(104, Math.min(hoveredInfo.width - 104, hoveredInfo.x))}px`,
             top: `${hoveredInfo.y < 68 ? hoveredInfo.y + 18 : hoveredInfo.y - 14}px`,
-            transform: hoveredInfo.y < 68 ? 'translate(-50%, 0)' : 'translate(-50%, -100%)',
+            transform:
+              hoveredInfo.y < 68
+                ? 'translate(-50%, 0)'
+                : 'translate(-50%, -100%)',
           }}
           className="pointer-events-none absolute z-20 rounded-lg border border-slate-200 dark:border-[#2E2E2E] bg-white/95 dark:bg-[#141414]/95 backdrop-blur-sm px-3 py-2 shadow-lg whitespace-nowrap"
         >
@@ -684,9 +792,13 @@ export function GardenCanvas({
               }}
             />
             <span className="font-mono font-semibold text-slate-900 dark:text-[#F4F4F5]">
-              {hoveredInfo.day.count} {hoveredInfo.day.count === 1 ? 'commit' : 'commits'}
+              {hoveredInfo.day.count}{' '}
+              {hoveredInfo.day.count === 1 ? 'commit' : 'commits'}
             </span>
-            <span aria-hidden="true" className="text-slate-400 dark:text-[#737373]">
+            <span
+              aria-hidden="true"
+              className="text-slate-400 dark:text-[#737373]"
+            >
               ·
             </span>
             <span className="text-slate-500 dark:text-[#A1A1AA]">

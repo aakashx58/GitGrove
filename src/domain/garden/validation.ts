@@ -23,7 +23,8 @@ export function validateGitHubUsername(raw: string): ValidationResult {
     return {
       ok: false,
       value: clean,
-      error: 'Invalid GitHub username. Use 1–39 letters, numbers, or single hyphens.',
+      error:
+        'Invalid GitHub username. Use 1–39 letters, numbers, or single hyphens.',
     };
   }
   return { ok: true, value: clean };

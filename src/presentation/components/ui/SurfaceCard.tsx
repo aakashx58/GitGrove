@@ -53,7 +53,9 @@ export function SurfaceCardHeader({
           {title}
         </h3>
         {subtitle && (
-          <p className="text-xs text-slate-500 dark:text-[#A1A1AA] mt-0.5 truncate">{subtitle}</p>
+          <p className="text-xs text-slate-500 dark:text-[#A1A1AA] mt-0.5 truncate">
+            {subtitle}
+          </p>
         )}
       </div>
       {right && <div className="shrink-0">{right}</div>}

@@ -1,4 +1,7 @@
-import { GardenRepositoryError, type IGardenRepository } from '@/src/application/garden/ports';
+import {
+  GardenRepositoryError,
+  type IGardenRepository,
+} from '@/src/application/garden/ports';
 import type {
   ContributionLevel,
   GitHubProfile,
@@ -24,13 +27,19 @@ export class GitHubGardenRepository implements IGardenRepository {
     repos: GitHubRepoSummary[];
   }> {
     const headers = getGitHubHeaders();
-    const userRes = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
-      headers,
-      next: { revalidate: 900 },
-    });
+    const userRes = await fetch(
+      `https://api.github.com/users/${encodeURIComponent(username)}`,
+      {
+        headers,
+        next: { revalidate: 900 },
+      }
+    );
 
     if (userRes.status === 404) {
-      throw new GardenRepositoryError(`GitHub user "${username}" was not found.`, 404);
+      throw new GardenRepositoryError(
+        `GitHub user "${username}" was not found.`,
+        404
+      );
     }
 
     if (userRes.ok) {
@@ -83,13 +92,19 @@ export class GitHubGardenRepository implements IGardenRepository {
     }
 
     // Fallback if GitHub REST API is temporarily rate-limited
-    const profileHtmlRes = await fetch(`https://github.com/${encodeURIComponent(username)}`, {
-      headers: { 'User-Agent': 'GitGrove-Contribution-Garden' },
-      next: { revalidate: 900 },
-    });
+    const profileHtmlRes = await fetch(
+      `https://github.com/${encodeURIComponent(username)}`,
+      {
+        headers: { 'User-Agent': 'GitGrove-Contribution-Garden' },
+        next: { revalidate: 900 },
+      }
+    );
 
     if (profileHtmlRes.status === 404) {
-      throw new GardenRepositoryError(`GitHub user "${username}" was not found.`, 404);
+      throw new GardenRepositoryError(
+        `GitHub user "${username}" was not found.`,
+        404
+      );
     }
 
     if (!profileHtmlRes.ok) {
@@ -100,12 +115,19 @@ export class GitHubGardenRepository implements IGardenRepository {
     }
 
     const html = await profileHtmlRes.text();
-    const titleMatch = html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i);
-    const avatarMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
-    const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+    const titleMatch = html.match(
+      /<meta\s+property="og:title"\s+content="([^"]+)"/i
+    );
+    const avatarMatch = html.match(
+      /<meta\s+property="og:image"\s+content="([^"]+)"/i
+    );
+    const descMatch = html.match(
+      /<meta\s+name="description"\s+content="([^"]+)"/i
+    );
 
     const rawTitle = titleMatch ? titleMatch[1] : username;
-    const cleanName = rawTitle.replace(/\s*\(.*?\)\s*.*$/, '').trim() || username;
+    const cleanName =
+      rawTitle.replace(/\s*\(.*?\)\s*.*$/, '').trim() || username;
 
     return {
       profile: {
@@ -128,7 +150,10 @@ export class GitHubGardenRepository implements IGardenRepository {
     };
   }
 
-  async fetchContributionDays(username: string, year: string): Promise<RawContributionDay[]> {
+  async fetchContributionDays(
+    username: string,
+    year: string
+  ): Promise<RawContributionDay[]> {
     const isSpecificYear = /^\d{4}$/.test(year);
     const query = isSpecificYear ? `?from=${year}-01-01&to=${year}-12-31` : '';
     const ghUrl = `https://github.com/users/${encodeURIComponent(username)}/contributions${query}`;
@@ -160,22 +185,34 @@ export class GitHubGardenRepository implements IGardenRepository {
     );
 
     if (!fallbackRes.ok) {
-      throw new GardenRepositoryError('Could not retrieve contribution calendar from GitHub.', 502);
+      throw new GardenRepositoryError(
+        'Could not retrieve contribution calendar from GitHub.',
+        502
+      );
     }
 
     const fallbackJson = (await fallbackRes.json()) as {
       contributions?: Array<{ date: string; count: number; level: number }>;
     };
 
-    if (!Array.isArray(fallbackJson.contributions) || fallbackJson.contributions.length === 0) {
-      throw new GardenRepositoryError('No contribution history found for this user.', 404);
+    if (
+      !Array.isArray(fallbackJson.contributions) ||
+      fallbackJson.contributions.length === 0
+    ) {
+      throw new GardenRepositoryError(
+        'No contribution history found for this user.',
+        404
+      );
     }
 
     return fallbackJson.contributions
       .map((d) => ({
         date: d.date,
         count: Number(d.count) || 0,
-        level: Math.min(4, Math.max(0, Number(d.level) || 0)) as ContributionLevel,
+        level: Math.min(
+          4,
+          Math.max(0, Number(d.level) || 0)
+        ) as ContributionLevel,
       }))
       .sort((a, b) => a.date.localeCompare(b.date));
   }

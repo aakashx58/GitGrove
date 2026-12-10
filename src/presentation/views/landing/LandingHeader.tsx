@@ -11,7 +11,11 @@ interface LandingHeaderProps {
   onToggleTheme: () => void;
 }
 
-export function LandingHeader({ headerHidden, isDark, onToggleTheme }: LandingHeaderProps) {
+export function LandingHeader({
+  headerHidden,
+  isDark,
+  onToggleTheme,
+}: LandingHeaderProps) {
   return (
     <header
       className={`sticky top-0 z-30 border-b border-slate-200 dark:border-[#262626] bg-[#F8FAFC]/95 dark:bg-black/90 backdrop-blur-sm transition-transform duration-200 ease-out motion-reduce:transition-none ${
@@ -78,7 +82,9 @@ export function LandingHeader({ headerHidden, isDark, onToggleTheme }: LandingHe
             variant="secondary"
             size="icon"
             onClick={onToggleTheme}
-            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-label={
+              isDark ? 'Switch to light theme' : 'Switch to dark theme'
+            }
             title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
           >
             {isDark ? (

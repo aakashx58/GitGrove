@@ -16,7 +16,10 @@ export function readRecentUsernames(): string[] {
   }
 }
 
-export function mergeAndSaveRecentUsername(prev: string[], login: string): string[] {
+export function mergeAndSaveRecentUsername(
+  prev: string[],
+  login: string
+): string[] {
   const next = [
     login,
     ...prev.filter((item) => item.toLowerCase() !== login.toLowerCase()),

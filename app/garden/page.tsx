@@ -15,8 +15,14 @@ function resolveBiome(raw?: string): BiomeId {
 
 export default async function GardenPage({ searchParams }: GardenPageProps) {
   const params = await searchParams;
-  const initialUsername = typeof params.username === 'string' ? params.username.trim() : '';
+  const initialUsername =
+    typeof params.username === 'string' ? params.username.trim() : '';
   const initialBiome = resolveBiome(params.biome);
 
-  return <GitGroveView initialUsername={initialUsername} initialBiome={initialBiome} />;
+  return (
+    <GitGroveView
+      initialUsername={initialUsername}
+      initialBiome={initialBiome}
+    />
+  );
 }

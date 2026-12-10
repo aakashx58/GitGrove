@@ -1,6 +1,12 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { BIOMES } from '@/src/domain/garden/constants';
 import type {
   BiomeId,
@@ -96,7 +102,12 @@ export function useGardenController({
       if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+      if (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        target?.isContentEditable
+      ) {
         return;
       }
       e.preventDefault();
@@ -113,16 +124,23 @@ export function useGardenController({
     };
   }, []);
 
-  const applyGardenPayload = useCallback((payload: GardenPayload, requestedYear: string) => {
-    const cacheKey = `${payload.profile.login.toLowerCase()}:${requestedYear}`;
-    sessionCacheRef.current.set(cacheKey, payload);
-    setGarden(payload);
-    setActiveUsername(payload.profile.login);
-    setUsernameInput(payload.profile.login);
-    setSelectedDay(payload.stats.peakDay ?? payload.days[payload.days.length - 1] ?? null);
-    setHoveredMonthKey(null);
-    setRecentUsers((prev) => mergeAndSaveRecentUsername(prev, payload.profile.login));
-  }, []);
+  const applyGardenPayload = useCallback(
+    (payload: GardenPayload, requestedYear: string) => {
+      const cacheKey = `${payload.profile.login.toLowerCase()}:${requestedYear}`;
+      sessionCacheRef.current.set(cacheKey, payload);
+      setGarden(payload);
+      setActiveUsername(payload.profile.login);
+      setUsernameInput(payload.profile.login);
+      setSelectedDay(
+        payload.stats.peakDay ?? payload.days[payload.days.length - 1] ?? null
+      );
+      setHoveredMonthKey(null);
+      setRecentUsers((prev) =>
+        mergeAndSaveRecentUsername(prev, payload.profile.login)
+      );
+    },
+    []
+  );
 
   const loadGarden = useCallback(
     async (user: string, year: string) => {
@@ -158,7 +176,9 @@ export function useGardenController({
           `/api/garden?username=${encodeURIComponent(clean)}&year=${encodeURIComponent(year)}`,
           { signal: controller.signal }
         );
-        const body = (await res.json().catch(() => ({}))) as { error?: string } & Partial<GardenPayload>;
+        const body = (await res.json().catch(() => ({}))) as {
+          error?: string;
+        } & Partial<GardenPayload>;
         if (!res.ok) {
           const isClientErr = res.status === 400 || res.status === 404;
           setErrorRetryable(!isClientErr);
@@ -177,9 +197,15 @@ export function useGardenController({
         }
         if (err instanceof TypeError) {
           setErrorRetryable(true);
-          setError('Network error while reaching GitHub. Check your connection and try again.');
+          setError(
+            'Network error while reaching GitHub. Check your connection and try again.'
+          );
         } else {
-          setError(err instanceof Error ? err.message : 'Unable to reach GitHub right now.');
+          setError(
+            err instanceof Error
+              ? err.message
+              : 'Unable to reach GitHub right now.'
+          );
         }
       } finally {
         if (abortRef.current === controller) {
@@ -261,7 +287,9 @@ export function useGardenController({
 
   const selectBiomeAndScroll = useCallback((nextBiome: BiomeId) => {
     setBiome(nextBiome);
-    document.getElementById('garden-plot')?.scrollIntoView({ behavior: 'smooth' });
+    document
+      .getElementById('garden-plot')
+      ?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
   const dismissError = useCallback(() => setError(null), []);

@@ -22,7 +22,10 @@ interface GitGroveViewProps {
   initialBiome?: BiomeId;
 }
 
-export function GitGroveView({ initialUsername, initialBiome }: GitGroveViewProps = {}) {
+export function GitGroveView({
+  initialUsername,
+  initialBiome,
+}: GitGroveViewProps = {}) {
   const ctrl = useGardenController({ initialUsername, initialBiome });
 
   return (
@@ -66,12 +69,18 @@ export function GitGroveView({ initialUsername, initialBiome }: GitGroveViewProp
                 <p className="text-sm font-semibold text-red-900 dark:text-[#F4F4F5]">
                   Could not load GitHub garden
                 </p>
-                <p className="text-sm text-red-700 dark:text-red-300">{ctrl.error}</p>
+                <p className="text-sm text-red-700 dark:text-red-300">
+                  {ctrl.error}
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               {ctrl.errorRetryable && (
-                <Button variant="dangerGhost" size="sm" onClick={ctrl.retryLoad}>
+                <Button
+                  variant="dangerGhost"
+                  size="sm"
+                  onClick={ctrl.retryLoad}
+                >
                   Retry
                 </Button>
               )}
@@ -136,7 +145,10 @@ export function GitGroveView({ initialUsername, initialBiome }: GitGroveViewProp
                 onHoverMonth={ctrl.setHoveredMonthKey}
               />
 
-              <RepositoriesPanel profile={ctrl.garden.profile} repos={ctrl.garden.repos} />
+              <RepositoriesPanel
+                profile={ctrl.garden.profile}
+                repos={ctrl.garden.repos}
+              />
             </section>
           </motion.div>
         )}

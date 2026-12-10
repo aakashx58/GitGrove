@@ -56,34 +56,90 @@ const BIOME_OPTIONS: SegmentedOption<BiomeId>[] = BIOME_LIST.map((b) => ({
   label: b.name.split(' ')[0],
 }));
 
-function getPreviewColors(biome: BiomeId, level: ContributionLevel, isDark: boolean) {
+function getPreviewColors(
+  biome: BiomeId,
+  level: ContributionLevel,
+  isDark: boolean
+) {
   const theme = BIOMES[biome];
   if (level === 0) {
     return isDark
       ? { top: '#1A1A1A', left: '#121212', right: '#0A0A0A' }
-      : { top: theme.soilBase, left: theme.soilSideLeft, right: theme.soilSideRight };
+      : {
+          top: theme.soilBase,
+          left: theme.soilSideLeft,
+          right: theme.soilSideRight,
+        };
   }
   if (biome === 'spring') {
     const tops = [theme.soilBase, '#BCEFD0', '#7EE3A8', '#4ADE80', '#22C55E'];
-    const lefts = [theme.soilSideLeft, '#86D6A5', '#4CC882', '#26B55D', '#16A34A'];
-    const rights = [theme.soilSideRight, '#6AC08B', '#37AC6A', '#1B9A4C', '#15803D'];
+    const lefts = [
+      theme.soilSideLeft,
+      '#86D6A5',
+      '#4CC882',
+      '#26B55D',
+      '#16A34A',
+    ];
+    const rights = [
+      theme.soilSideRight,
+      '#6AC08B',
+      '#37AC6A',
+      '#1B9A4C',
+      '#15803D',
+    ];
     return { top: tops[level], left: lefts[level], right: rights[level] };
   }
   if (biome === 'summer') {
     const tops = [theme.soilBase, '#D3EF9E', '#A7DF55', '#58C15D', '#22954E'];
-    const lefts = [theme.soilSideLeft, '#AED36E', '#83C031', '#389F43', '#19793D'];
-    const rights = [theme.soilSideRight, '#93B954', '#69A11E', '#298434', '#145D2F'];
+    const lefts = [
+      theme.soilSideLeft,
+      '#AED36E',
+      '#83C031',
+      '#389F43',
+      '#19793D',
+    ];
+    const rights = [
+      theme.soilSideRight,
+      '#93B954',
+      '#69A11E',
+      '#298434',
+      '#145D2F',
+    ];
     return { top: tops[level], left: lefts[level], right: rights[level] };
   }
   if (biome === 'autumn') {
     const tops = [theme.soilBase, '#FDE68A', '#FCD34D', '#FB923C', '#EF4444'];
-    const lefts = [theme.soilSideLeft, '#F5C451', '#EAB308', '#EA580C', '#DC2626'];
-    const rights = [theme.soilSideRight, '#D9A233', '#CA8A04', '#C2410C', '#B91C1C'];
+    const lefts = [
+      theme.soilSideLeft,
+      '#F5C451',
+      '#EAB308',
+      '#EA580C',
+      '#DC2626',
+    ];
+    const rights = [
+      theme.soilSideRight,
+      '#D9A233',
+      '#CA8A04',
+      '#C2410C',
+      '#B91C1C',
+    ];
     return { top: tops[level], left: lefts[level], right: rights[level] };
   }
   const tops = [theme.soilBase, '#CCFBF1', '#5EEAD4', '#2DD4BF', '#14B8A6'];
-  const lefts = [theme.soilSideLeft, '#99E6DA', '#33C7B2', '#17B09D', '#0D9488'];
-  const rights = [theme.soilSideRight, '#75CFC1', '#22A896', '#0F8E7F', '#0F766E'];
+  const lefts = [
+    theme.soilSideLeft,
+    '#99E6DA',
+    '#33C7B2',
+    '#17B09D',
+    '#0D9488',
+  ];
+  const rights = [
+    theme.soilSideRight,
+    '#75CFC1',
+    '#22A896',
+    '#0F8E7F',
+    '#0F766E',
+  ];
   return { top: tops[level], left: lefts[level], right: rights[level] };
 }
 
@@ -180,8 +236,8 @@ export function LandingGardenShowcase({
             const strokeColor = isSelected
               ? theme.accentHex
               : isDark
-              ? 'rgba(255,255,255,0.1)'
-              : 'rgba(15,23,42,0.14)';
+                ? 'rgba(255,255,255,0.1)'
+                : 'rgba(15,23,42,0.14)';
 
             return (
               <g
@@ -208,7 +264,9 @@ export function LandingGardenShowcase({
                   stroke={strokeColor}
                   strokeWidth={isSelected ? 1.2 : 0.55}
                 />
-                <g transform={`translate(${cx}, ${topY}) scale(1.22) translate(${-cx}, ${-topY})`}>
+                <g
+                  transform={`translate(${cx}, ${topY}) scale(1.22) translate(${-cx}, ${-topY})`}
+                >
                   <IsometricFlora
                     level={tile.level}
                     biome={biome}
@@ -226,7 +284,9 @@ export function LandingGardenShowcase({
 
       {/* Bottom Biome Stage Bar */}
       <div className="px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-[#262626] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-[#A1A1AA]">
-        <span className="font-medium text-slate-800 dark:text-[#F4F4F5]">{theme.name}</span>
+        <span className="font-medium text-slate-800 dark:text-[#F4F4F5]">
+          {theme.name}
+        </span>
         <div className="flex flex-wrap items-center gap-3">
           {([1, 2, 3, 4] as const).map((lvl) => (
             <span key={lvl} className="inline-flex items-center gap-1.5">

@@ -15,9 +15,13 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(payload);
   } catch (err) {
     if (err instanceof GardenRepositoryError) {
-      return NextResponse.json({ error: err.message }, { status: err.statusCode });
+      return NextResponse.json(
+        { error: err.message },
+        { status: err.statusCode }
+      );
     }
-    const message = err instanceof Error ? err.message : 'Failed to load GitHub garden data.';
+    const message =
+      err instanceof Error ? err.message : 'Failed to load GitHub garden data.';
     const status = message.includes('not found') ? 404 : 502;
     return NextResponse.json({ error: message }, { status });
   }

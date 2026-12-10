@@ -40,7 +40,13 @@ export const BIOMES: Record<BiomeId, BiomeTheme> = {
     levelColors: ['#E7E2D8', '#86EFAC', '#4ADE80', '#22C55E', '#15803D'],
     accentHex: '#16A34A',
     swatchHex: '#F472B6',
-    stageNames: ['Resting Soil', 'Tender Sprout', 'Meadow Blossom', 'Flowering Shrub', 'Sakura Canopy'],
+    stageNames: [
+      'Resting Soil',
+      'Tender Sprout',
+      'Meadow Blossom',
+      'Flowering Shrub',
+      'Sakura Canopy',
+    ],
   },
   summer: {
     id: 'summer',
@@ -54,7 +60,13 @@ export const BIOMES: Record<BiomeId, BiomeTheme> = {
     levelColors: ['#DFD8C8', '#A3E635', '#65A30D', '#16A34A', '#14532D'],
     accentHex: '#15803D',
     swatchHex: '#22C55E',
-    stageNames: ['Warm Loam', 'Sunlit Shoot', 'Gold Marigold', 'Dense Fern Bush', 'Ancient Oak'],
+    stageNames: [
+      'Warm Loam',
+      'Sunlit Shoot',
+      'Gold Marigold',
+      'Dense Fern Bush',
+      'Ancient Oak',
+    ],
   },
   autumn: {
     id: 'autumn',
@@ -68,7 +80,13 @@ export const BIOMES: Record<BiomeId, BiomeTheme> = {
     levelColors: ['#E5DDD3', '#FCD34D', '#F59E0B', '#EA580C', '#B91C1C'],
     accentHex: '#D97706',
     swatchHex: '#F97316',
-    stageNames: ['Fallen Leaf Bed', 'Amber Seedling', 'Autumn Aster', 'Copper Maple', 'Crimson Canopy'],
+    stageNames: [
+      'Fallen Leaf Bed',
+      'Amber Seedling',
+      'Autumn Aster',
+      'Copper Maple',
+      'Crimson Canopy',
+    ],
   },
   winter: {
     id: 'winter',
@@ -82,7 +100,13 @@ export const BIOMES: Record<BiomeId, BiomeTheme> = {
     levelColors: ['#E2E8F0', '#99F6E4', '#2DD4BF', '#0D9488', '#115E59'],
     accentHex: '#0D9488',
     swatchHex: '#38BDF8',
-    stageNames: ['Frost Bed', 'Snowdrop Shoot', 'Winter Heather', 'Blue Spruce', 'Snowy Evergreen'],
+    stageNames: [
+      'Frost Bed',
+      'Snowdrop Shoot',
+      'Winter Heather',
+      'Blue Spruce',
+      'Snowy Evergreen',
+    ],
   },
 };
 

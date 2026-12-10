@@ -19,5 +19,8 @@ export interface IGardenRepository {
     profile: GitHubProfile;
     repos: GitHubRepoSummary[];
   }>;
-  fetchContributionDays(username: string, year: string): Promise<RawContributionDay[]>;
+  fetchContributionDays(
+    username: string,
+    year: string
+  ): Promise<RawContributionDay[]>;
 }

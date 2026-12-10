@@ -1,11 +1,17 @@
-import type { ContributionLevel, RawContributionDay } from '@/src/domain/garden/entities';
+import type {
+  ContributionLevel,
+  RawContributionDay,
+} from '@/src/domain/garden/entities';
 import { estimateCountFromLevel } from '@/src/domain/garden/metrics';
 
-export function parseGitHubContributionsHtml(html: string): RawContributionDay[] {
+export function parseGitHubContributionsHtml(
+  html: string
+): RawContributionDay[] {
   const tooltipCounts = new Map<string, number>();
 
   // Match <tool-tip ... for="contribution-day-component-...">12 contributions on ...</tool-tip>
-  const tooltipRegex = /<tool-tip[^>]*\bfor="([^"]+)"[^>]*>([\s\S]*?)<\/tool-tip>/gi;
+  const tooltipRegex =
+    /<tool-tip[^>]*\bfor="([^"]+)"[^>]*>([\s\S]*?)<\/tool-tip>/gi;
   let tooltipMatch: RegExpExecArray | null;
   while ((tooltipMatch = tooltipRegex.exec(html)) !== null) {
     const id = tooltipMatch[1];
@@ -33,7 +39,9 @@ export function parseGitHubContributionsHtml(html: string): RawContributionDay[]
     const level = (levelMatch ? Number(levelMatch[1]) : 0) as ContributionLevel;
     const id = idMatch ? idMatch[1] : '';
     const parsedCount =
-      id && tooltipCounts.has(id) ? tooltipCounts.get(id)! : estimateCountFromLevel(level);
+      id && tooltipCounts.has(id)
+        ? tooltipCounts.get(id)!
+        : estimateCountFromLevel(level);
 
     results.push({
       date,

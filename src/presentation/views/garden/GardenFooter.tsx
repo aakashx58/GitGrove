@@ -22,7 +22,10 @@ export function GardenFooter({
   return (
     <footer className="relative mt-10 sm:mt-14 overflow-hidden bg-[#F8FAFC] dark:bg-black">
       {/* Full-bleed scenic four-season botanical valley backdrop */}
-      <div aria-hidden="true" className="absolute inset-0 pointer-events-none select-none">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none select-none"
+      >
         <Image
           src="/assets/footer-meadow.jpg"
           alt=""
@@ -56,8 +59,8 @@ export function GardenFooter({
               Cultivate your GitHub garden
             </h3>
             <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-[#A1A1AA] max-w-md mx-auto">
-              Visualize any public developer&apos;s daily commit calendar across four seasons and
-              exportable isometric plots.
+              Visualize any public developer&apos;s daily commit calendar across
+              four seasons and exportable isometric plots.
             </p>
 
             <Button
@@ -67,7 +70,9 @@ export function GardenFooter({
               className="mt-5 w-full"
             >
               <Sprout className="w-4 h-4" aria-hidden="true" />
-              <span>{hasGarden ? 'Search Another Username' : 'Load a GitHub Garden'}</span>
+              <span>
+                {hasGarden ? 'Search Another Username' : 'Load a GitHub Garden'}
+              </span>
             </Button>
           </div>
 

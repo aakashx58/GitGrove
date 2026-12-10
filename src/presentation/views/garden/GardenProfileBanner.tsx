@@ -79,7 +79,10 @@ export function GardenProfileBanner({
 
         {/* Year Selector */}
         <div className="flex items-center gap-1.5 shrink-0 self-start md:self-auto">
-          <Calendar className="w-3.5 h-3.5 text-slate-400 dark:text-[#A1A1AA]" aria-hidden="true" />
+          <Calendar
+            className="w-3.5 h-3.5 text-slate-400 dark:text-[#A1A1AA]"
+            aria-hidden="true"
+          />
           <label htmlFor="garden-year-select" className="sr-only">
             Contribution year
           </label>
@@ -110,7 +113,9 @@ export function GardenProfileBanner({
             {garden.stats.totalContributions.toLocaleString()}
           </div>
           <div className="text-[11px] sm:text-xs text-slate-500 dark:text-[#737373]">
-            {garden.year === 'last' ? 'Past 365 days' : `Calendar year ${garden.year}`}
+            {garden.year === 'last'
+              ? 'Past 365 days'
+              : `Calendar year ${garden.year}`}
           </div>
         </div>
 
@@ -138,7 +143,8 @@ export function GardenProfileBanner({
             {garden.stats.longestStreak} days
           </div>
           <div className="text-[11px] sm:text-xs text-slate-500 dark:text-[#737373]">
-            Current streak: <span className="font-mono">{garden.stats.currentStreak}d</span>
+            Current streak:{' '}
+            <span className="font-mono">{garden.stats.currentStreak}d</span>
           </div>
         </div>
 
